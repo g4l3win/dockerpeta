@@ -1,0 +1,72 @@
+docker run \
+  -v $(pwd):/data \
+  -e THREADS=4 \
+  overv/openstreetmap-tile-server \
+  import
+  
+ hapus semua container:  docker container prune
+
+//liat list sampe detail
+ls -lha 
+  
+  https://download.geofabrik.de/asia.html
+  
+  https://docs.docker.com/engine/install/ubuntu/
+  
+  https://hub.docker.com/r/overv/openstreetmap-tile-server/
+  
+  cek docker container: sudo docker ps
+  
+  kalau butuh hapus direktori: sudo rm -rf database/
+  
+  kalau butuh hapus docker container = docker rm <container id>
+  
+  kalau butup hapus container docker stop <nama container atau id>
+  docker stop sleepy_ellis
+  
+  check log container: docker logs -f elated_fermi
+  
+  9c5bb318f07f   overv/openstreetmap-tile-server   "/run.sh import"   20 minutes ago   Up 20 minutes   80/tcp, 5432/tcp   elated_fermi
+
+//ini create volume docker manual g usahhh. docker volume itu kayak harddisk permanen yang dibuat sama docker sendiri
+enggak tergantung sama data host. tapi susah dilihat file penyimpanannya
+docker volume create osm-data
+
+kalau butuh hapus volume : docker volume rm osm-data
+
+tileserver$ ls -lah ~/tileserver
+total 843M
+drwxrwxr-x  2 user user 4,0K Nov 28 08:36 .
+drwx------ 57 user user 4,0K Nov 28 08:36 ..
+-rw-rw-r--  1 user user 843M Nov 27 16:48 java-251126.osm.pbf
+~/tileserver$ mkdir style
+tileserver$ ls
+java-251126.osm.pbf  style
+tileserver$ ls -lah
+total 843M
+drwxrwxr-x  3 user user 4,0K Nov 28 08:47 .
+drwx------ 57 user user 4,0K Nov 28 08:36 ..
+-rw-rw-r--  1 user user 843M Nov 27 16:48 java-251126.osm.pbf
+drwxrwxr-x  2 user user 4,0K Nov 28 08:47 style
+tileserver$ docker run --rm \
+  -v $(pwd):/data \
+  -e THREADS=4 \
+  overv/openstreetmap-tile-server import
+
+  
+  kalau udah kedetect dan dibuat postgrenya dalam database langsung to the point aja 
+ docker run overv/openstreetmap-tile-server import
+  
+
+Fetching https://osmdata.openstreetmap.de/download/water-polygons-split-3857.zip
+
+docker run -p 8080:80 \
+  -v $(pwd):/data \
+  overv/openstreetmap-tile-server run
+  
+  ///ini penting yang dipake
+  docker run -d --name osm-server \
+  -v $(pwd):/data \
+  -p 8080:80 \
+  overv/openstreetmap-tile-server run
+  ///
